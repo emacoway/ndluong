@@ -1,5 +1,14 @@
 # Website theo dõi tiến độ công việc — Hướng dẫn
 
+## Nâng cấp lên v3 (đã có website đang chạy)
+1. Apps Script: xóa code cũ → dán `Code.gs` mới → Lưu → chọn hàm **setup** → **Chạy** → cấp quyền (lần này Google hỏi thêm quyền *kết nối dịch vụ bên ngoài* để gọi Gemini — bấm Cho phép).
+   `setup` tự thêm các cột mới vào Google Sheet: *Tiêu đề (KO)… Ngày kết thúc, Link dự án* (Công việc), *Nội dung (KO), Đến ngày, Giờ kết thúc* (Kế hoạch). Không cần sửa Sheet bằng tay.
+2. **Triển khai → Quản lý các bản triển khai → ✏️ → Phiên bản: Phiên bản mới → Triển khai** (giữ nguyên link cũ).
+3. GitHub: thay `index.html` bằng file mới (Add file → Upload files → Commit).
+4. Đăng nhập website → ⚙ Cài đặt → **Dịch tất cả mục còn thiếu tiếng Hàn** (dịch các việc cũ chưa có bản tiếng Hàn).
+
+
+
 Gói gồm 3 phần, làm theo đúng quy trình bạn đã dùng cho Coway E-Learning (GitHub Pages + Google Apps Script):
 
 | File | Dùng để |
@@ -48,6 +57,10 @@ Sếp chỉ cần mở link website, **không cần tài khoản**. Chỉ bạn 
 | Liên kết ý tưởng → triển khai | Ở việc triển khai, chọn **Thuộc ý tưởng / việc** → ý tưởng tự hiện tiến độ “x/y việc xong” |
 | Ảnh | **Tải ảnh** (tự nén) hoặc **Dán link** Google Drive. Ảnh đầu = ảnh bìa; bấm “Ảnh bìa” để đổi, ✕ để xóa |
 | Website đã làm | Phần **Website / Link** → hiện ở trang **Tài liệu → Website** |
+| Link dự án (thư mục Drive, Notion, Trello…) | Phần **Link dự án** → trang **Tài liệu → Link dự án** |
+| Việc kéo dài nhiều ngày | Chọn **Ngày kết thúc** (bấm Hoàn thành sẽ tự điền hôm nay) |
+| Nghỉ phép / công tác nhiều ngày | Trang Lịch → bấm ngày đầu → chọn **Đến ngày** |
+| Dải ảnh đầu trang | Tự lấy ảnh từ các công việc (mới nhất trước), tự chạy, có nút ‹ › |
 | File báo cáo | **Tải file lên** hoặc dán link Drive / Docs / Sheets / Slides / PDF → sếp xem ngay trên web |
 | Ngày công | Trang **Lịch** → bấm vào ngày → chọn Đi làm / OT / Công tác / Sự kiện / Đào tạo / Nghỉ |
 | Lịch sắp tới | **Lịch → Kế hoạch → + Thêm kế hoạch**; tick ✓ khi xong |
@@ -55,6 +68,8 @@ Sếp chỉ cần mở link website, **không cần tài khoản**. Chỉ bạn 
 | Gửi sếp 1 việc cụ thể | Mở việc → biểu tượng 🔗 → dán link |
 | Báo cáo in / PDF | **Xuất báo cáo** → chọn “Lưu dưới dạng PDF” |
 | Sửa nhiều dòng một lúc | Sửa thẳng trên Google Sheet → website tự cập nhật khi tải lại |
+
+**Tự dịch tiếng Hàn:** khi lưu việc / kế hoạch / hồ sơ, Apps Script tự dịch sang tiếng Hàn. Mặc định dùng **Google Dịch** (miễn phí). Muốn dịch tự nhiên hơn: lấy API key Gemini miễn phí tại aistudio.google.com → *Get API key* → dán vào ⚙ Cài đặt → *Tự dịch tiếng Hàn* → Lưu key. Ô tiếng Hàn bạn tự sửa sẽ được giữ nguyên; sửa tiếng Việt thì bản tiếng Hàn được dịch lại. Sửa trực tiếp trên Google Sheet: menu **Website tiến độ → Dịch tiếng Hàn cho các ô còn trống**.
 
 **Tiếng Hàn cho sếp:** nút **VI | 한국어** ở góc trên (menu trái trên máy tính, thanh trên cùng trên điện thoại). Gửi sếp link có đuôi `?lang=ko` (ví dụ `https://<tên>.github.io/tien-do/?lang=ko`) để mở thẳng bằng tiếng Hàn. Menu, biểu đồ, trạng thái tự dịch; nội dung từng việc lấy từ các cột **(KO)** trong Google Sheet hoặc mục *“한국어 · Bản tiếng Hàn”* khi thêm/sửa việc — để trống thì hiện tiếng Việt.
 
