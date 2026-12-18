@@ -219,7 +219,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
 .cell{min-height:92px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 7px;cursor:pointer;display:flex;flex-direction:column;gap:3px;position:relative;transition:box-shadow .12s}
 .cell:hover{box-shadow:0 4px 14px rgba(16,24,40,.08)}
 .cell.out{opacity:.35}
-.cell.we{background:#fafbfc}
+.cell.we{background:#e4e8ee;border-color:#d3d9e2}
+.cal .wd:nth-child(6),.cal .wd:nth-child(7){color:#64748b;background:#e4e8ee;border-radius:8px}
 .cell .n{font-size:13px;font-weight:600}
 .cell.today{outline:2px solid var(--brand);outline-offset:-1px}
 .cell .k{font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -480,6 +481,93 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
 }
 @media (prefers-reduced-motion:reduce){.car-track{scroll-behavior:auto}.car-s img{transition:none}}
 
+
+/* ---------- v4: lịch ghi đủ nội dung ---------- */
+.cell{min-height:104px;gap:4px}
+.cell .ch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cell .k{font-size:11px;font-weight:650;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.dnote{font-size:11px;color:var(--ink2);font-style:italic;line-height:1.3}
+.ev2{font-size:11.5px;line-height:1.3;padding:3px 6px 3px 7px;border-radius:6px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--ink);font-weight:500;word-break:break-word;cursor:pointer}
+.ev2:hover{background:color-mix(in srgb,var(--c) 24%,#fff)}
+.ev2.cont{opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+.ev2.pl{display:flex;gap:4px;align-items:flex-start}.ev2.pl svg{width:12px;height:12px;flex:none;margin-top:1px;color:var(--c)}
+.cell.we .ev2{background:color-mix(in srgb,var(--c) 16%,#f8fafc)}
+.legend b{font-weight:650;color:var(--ink)}
+.legend i{border-radius:3px}
+@media (max-width:860px){
+  .cell{min-height:64px;gap:2px}
+  .cell .k{font-size:0;padding:0;width:100%;height:5px;border-radius:3px}
+  .dnote{display:none}
+  .ev2{font-size:0;padding:0;height:5px;border-left:0;background:var(--c);border-radius:3px;opacity:1}
+  .ev2.cont{opacity:.5}.ev2.pl svg{display:none}
+  .cal .wd:nth-child(6),.cal .wd:nth-child(7){background:none}
+}
+
+
+/* ---------- v4: ý tưởng tô màu, tài liệu theo công việc, tổng quan 3 phần ---------- */
+.typ.lit{color:var(--c);font-weight:700}
+.typ.lit svg{fill:color-mix(in srgb,var(--c) 35%,transparent);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--c) 55%,transparent))}
+.dgrp{margin-bottom:22px}
+.dgrp-h{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:10px;border-radius:12px;background:color-mix(in srgb,var(--c) 9%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);cursor:pointer}
+.dgrp-h:hover{background:color-mix(in srgb,var(--c) 15%,#fff)}
+.dgrp-h .dot{width:10px;height:10px}
+.dgrp-h .tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.dgrp-h .tt b{font-size:14.5px;font-weight:650;line-height:1.35}
+.dgrp-h .tt span{font-size:12px;color:var(--ink3)}
+.dgrp-h .n{font-size:12px;font-weight:650;background:#fff;border-radius:20px;padding:1px 9px;color:var(--ink2)}
+.ov2{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr)}
+.ov2 .donut{gap:16px}.ov2 .donut svg{width:150px;height:150px}.ov2 .lg{min-width:0;width:100%;max-width:260px}
+@media (max-width:1280px){.ov2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ov2 .ov-bars{grid-column:1/-1;order:3}}
+@media (max-width:1024px){.ov2{grid-template-columns:minmax(0,1fr)}.ov2 .ov-bars{order:0}}
+
+
+/* ---------- v4: vai trò (Chỉ đạo / Bộ phận / Hỗ trợ) ---------- */
+.role{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--rb);color:var(--rc);white-space:nowrap;line-height:1.5}
+.role svg.i{width:12px;height:12px}
+.role em{font-style:normal;font-weight:500;opacity:.75;margin-right:2px}
+.roles-c{display:flex;flex-wrap:wrap;gap:5px}
+.roles{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px}
+.role-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:center;border-left:4px solid var(--rc);background:color-mix(in srgb,var(--rb) 45%,#fff);border-radius:0 10px 10px 0;padding:8px 12px}
+.role-row .rl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--rc);text-transform:uppercase;letter-spacing:.02em}
+.role-row .rv{display:flex;flex-wrap:wrap;gap:6px}
+.role-row .role{background:#fff;color:var(--rc);border:1px solid color-mix(in srgb,var(--rc) 30%,#fff)}
+.role-fld label{display:flex!important;align-items:center;gap:6px;color:var(--rc)!important}
+.role-fld input{border-left:4px solid var(--rc)!important;background:color-mix(in srgb,var(--rb) 35%,#fff)!important}
+@media (max-width:600px){.role-row{grid-template-columns:1fr;gap:6px}}
+
+
+/* ---------- v5: ô lịch bằng nhau, tài liệu 2 cột ---------- */
+.cal{grid-auto-rows:auto}
+.cal .cell{height:136px;min-height:0;overflow:hidden}
+.evs{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:4px}
+.ev2{flex:none;display:flex;gap:4px;align-items:flex-start;overflow:hidden}
+.ev2 .t2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0;flex:1}
+.ev2.one .t2,.ev2.cont .t2{display:block;white-space:nowrap;text-overflow:ellipsis}
+.ev-more{flex:none;font-size:11px;font-weight:650;color:var(--brand);padding:0 4px}
+.dnote{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.cell .ch{flex:none}
+.relrow .typ{min-width:0}
+.dgrp{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start;padding:16px 0;margin:0;border-bottom:1px solid var(--line)}
+.dgrp:first-of-type{padding-top:4px}
+.dgrp-h{position:sticky;top:12px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:8px 10px 8px 12px;margin:0;border:0;border-left:4px solid var(--c);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--c) 8%,#fff);cursor:pointer}
+.dgrp-h:hover{background:color-mix(in srgb,var(--c) 15%,#fff)}
+.dgrp-h b{font-size:13px;font-weight:650;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dgrp-h span{font-size:11.5px;color:var(--ink3)}
+.dgrp-h em{font-style:normal;font-size:11.5px;font-weight:650;color:var(--c);display:inline-flex;align-items:center;gap:2px;filter:brightness(.8)}
+.dgrp-h em svg{width:12px;height:12px}
+.dgrp-b .gal{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.dgrp-b .gal .ph{aspect-ratio:4/3;border-radius:10px}
+.dgrp-b .sites{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.dgrp-b .site{padding:10px 12px}
+@media (max-width:860px){
+  .cal .cell{height:66px}
+  .ev-more{font-size:0;height:5px;padding:0;background:repeating-linear-gradient(90deg,var(--brand) 0 3px,transparent 3px 6px);border-radius:3px}
+  .dgrp{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 0}
+  .dgrp-h{position:static;flex-direction:row;align-items:center;gap:8px;padding:6px 10px}
+  .dgrp-h b{flex:1;-webkit-line-clamp:1;font-size:12.5px}
+  .dgrp-b .gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+}
+
 /* ---------- Print ---------- */
 @media print{
   body{background:#fff}
@@ -505,7 +593,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
 <nav class="tabbar" id="tabbar"></nav>
 <div id="printArea"></div>
 <!-- Dữ liệu mẫu ban đầu (dùng ở chế độ demo) -->
-<script type="application/json" id="seed">{"profile":{"name":"Nguyễn Đức Lương","role":"Nhân viên EMA (thử việc)","team":"EMA","office":"Hà Nội","onboard":"2026-11-18","probationEnd":"2027-01-17","manager":"","email":"luongnd@cowayvina.com.vn","tagline":"Đào tạo HP · E-Learning · Hỗ trợ DST","avatar":"","workdays":"T2-T6","autoWork":"Có","roleKo":"EMA 직원 (수습)","taglineKo":"HP 교육 · 이러닝 · DST 지원"},"items":[{"id":"CV-001","date":"2026-11-21","type":"Hoạt động","area":"Đào tạo HP","title":"Hỗ trợ lớp đào tạo HP Basic (1 ngày)","detail":"Hỗ trợ và cùng tham gia lớp đào tạo HP Basic","support":"Mr Huỳnh Nguyên Lộc (EMA)","partner":"EMA Hà Nội; DST Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"HP Basic 교육(1일) 지원","detailKo":"HP Basic 교육 과정 지원 및 참여","resultKo":"","approvalNoteKo":""},{"id":"CV-002","date":"2026-11-23","type":"Ý tưởng","area":"Đào tạo HP","title":"Cải tiến chương trình đào tạo HP Basic","detail":"Rút gọn: 2 ngày → 1 ngày → 1 buổi\nOffline → E-Learning + thực chiến\nĐào tạo 1 chiều → trò chơi, tương tác\nĐào tạo HM, thêm hoạt động thực hành, khích lệ HP (vinh danh, talkshow, livestream, chia sẻ…)","support":"Mr Tấn (BODs)","partner":"EMA Hà Nội","status":"Đang thực hiện","progress":"","deadline":"","approval":"Đã duyệt","approvedBy":"Mr Jeong, Mr Tấn (BODs)","approvedDate":"2026-12-09","approvalNote":"Báo cáo với BODs (Mr Jeong, Mr Tấn) và EMA (Mr Lộc, Mr Sắm, Ms Kiều Anh) → Thông qua, yêu cầu triển khai","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"HP Basic 교육 과정 개선","detailKo":"과정 단축: 2일 → 1일 → 반나절\n오프라인 → 이러닝 + 실전 교육\n일방향 교육 → 게임·상호작용 방식\nHM 교육, 실습 활동 추가 및 HP 동기부여(시상, 토크쇼, 라이브 방송, 경험 공유 등)","resultKo":"","approvalNoteKo":"BODs(Mr Jeong, Mr Tấn) 및 EMA(Mr Lộc, Mr Sắm, Ms Kiều Anh)에 보고 → 승인, 실행 지시"},{"id":"CV-003","date":"2026-11-24","type":"Triển khai","area":"E-Learning & Số hóa","title":"Xây dựng bài giảng & website E-Learning","detail":"Xây dựng và test bài giảng E-Learning: CCP, Quy chế tuân thủ, Dữ liệu cá nhân","support":"","partner":"EMA Hà Nội","status":"Đang thực hiện","progress":"","deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"Đã trình bày Website E-Learning tại họp EMA 16/12","star":true,"parent":"CV-002","images":"","links":"Website E-Learning | https://emacoway.github.io/cowayelearning/","files":"","remind":"","titleKo":"이러닝 강의 및 웹사이트 구축","detailKo":"이러닝 강의 제작 및 테스트: CCP, 컴플라이언스 규정, 개인정보 보호","resultKo":"12/16 EMA 회의에서 이러닝 웹사이트 발표","approvalNoteKo":""},{"id":"CV-004","date":"2026-11-26","type":"Triển khai","area":"E-Learning & Số hóa","title":"Hệ thống FAQ & Chatbot AI","detail":"Xây dựng bộ 1.400 câu hỏi FAQ\nXây dựng cấu trúc Chatbot AI Ver 1.0","support":"","partner":"EMA Hà Nội","status":"Đang thực hiện","progress":"","deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"Đã trình bày Chatbot AI Ver 1.0 tại họp EMA 16/12","star":true,"parent":"","images":"","links":"FAQ Coway | https://emacoway.github.io/cowayfaq/index.html\nTrợ lý AI | https://emacoway.github.io/cowayfaq/index.html#tro-ly","files":"","remind":"","titleKo":"FAQ 시스템 및 AI 챗봇","detailKo":"FAQ 1,400문항 구축\nAI 챗봇 Ver 1.0 구조 설계","resultKo":"12/16 EMA 회의에서 AI 챗봇 Ver 1.0 발표","approvalNoteKo":""},{"id":"CV-005","date":"2026-12-01","type":"Triển khai","area":"Đào tạo HP","title":"Chương trình đào tạo HP Basic 1 ngày","detail":"Xây dựng chương trình đào tạo HP Basic rút gọn còn 1 ngày","support":"","partner":"EMA Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"Đã áp dụng ở lớp đào tạo ngày 10/12 (CV-009)","star":false,"parent":"CV-002","images":"","links":"","files":"","remind":"","titleKo":"HP Basic 1일 교육 과정","detailKo":"HP Basic 교육 과정을 1일로 단축하여 설계","resultKo":"12/10 교육에 적용 (CV-009)","approvalNoteKo":""},{"id":"CV-006","date":"2026-12-01","type":"Triển khai","area":"Đào tạo HP","title":"Chương trình After Training HP","detail":"Xây dựng hoạt động duy trì sau đào tạo cho HP","support":"","partner":"EMA Hà Nội; DST Hà Nội","status":"Đang thực hiện","progress":"","deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"Đã tổ chức Mini talkshow HM – HP ngày 11/12 (CV-010)","star":false,"parent":"CV-002","images":"","links":"","files":"","remind":"","titleKo":"HP 사후 교육(After Training) 프로그램","detailKo":"교육 후 HP 유지·관리 활동 설계","resultKo":"12/11 HM–HP 미니 토크쇼 개최 (CV-010)","approvalNoteKo":""},{"id":"CV-007","date":"2026-12-05","type":"Hoạt động","area":"Sự kiện & Truyền thông","title":"Chương trình COM Hà Nội","detail":"Phối hợp DST tổ chức chương trình COM Hà Nội\nPhụ trách: kịch bản, video, slide, tổng duyệt\nMC chương trình","support":"Mr Tấn (BODs)","partner":"DST Hà Nội; EMA Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"COM 하노이 행사","detailKo":"DST와 협력하여 COM 하노이 행사 진행\n담당: 대본, 영상, 슬라이드, 리허설\n행사 MC","resultKo":"","approvalNoteKo":""},{"id":"CV-008","date":"2026-12-07","type":"Họp & Báo cáo","area":"Hỗ trợ DST","title":"Họp EMA – DST (07/12)","detail":"Theo dõi, cập nhật tình hình hoạt động DST\nĐề xuất cải tiến hỗ trợ DST","support":"Mr Tấn (BODs)","partner":"DST Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"EMA – DST 회의 (12/7)","detailKo":"DST 활동 현황 점검 및 업데이트\nDST 지원 개선 방안 제안","resultKo":"","approvalNoteKo":""},{"id":"CV-009","date":"2026-12-10","type":"Hoạt động","area":"Đào tạo HP","title":"Trực tiếp đào tạo HP Basic 1 ngày","detail":"Trực tiếp đứng lớp đào tạo HP Basic theo chương trình mới 1 ngày","support":"","partner":"EMA Hà Nội; DST Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":true,"parent":"CV-002","images":"","links":"","files":"","remind":"","titleKo":"HP Basic 1일 교육 직접 진행","detailKo":"새 1일 과정으로 HP Basic 교육 직접 강의","resultKo":"","approvalNoteKo":""},{"id":"CV-010","date":"2026-12-11","type":"Hoạt động","area":"Đào tạo HP","title":"Mini talkshow HM – HP sau đào tạo","detail":"Phối hợp HM tổ chức mini talkshow sau đào tạo cho HP","support":"SHM Phạm Thị Tuyết Mai (DST)","partner":"EMA Hà Nội; DST Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"CV-002","images":"","links":"","files":"","remind":"","titleKo":"교육 후 HM – HP 미니 토크쇼","detailKo":"HM과 협력하여 HP 대상 교육 후 미니 토크쇼 진행","resultKo":"","approvalNoteKo":""},{"id":"CV-011","date":"2026-12-14","type":"Họp & Báo cáo","area":"Hỗ trợ DST","title":"Họp EMA – DST (14/12)","detail":"Theo dõi, cập nhật tình hình hoạt động DST\nThống nhất kế hoạch đào tạo HP 10/12\nReview chương trình COM Hà Nội","support":"Mr Tấn (BODs)","partner":"DST Hà Nội; EMA Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"EMA – DST 회의 (12/14)","detailKo":"DST 활동 현황 점검 및 업데이트\n12/10 HP 교육 계획 확정\nCOM 하노이 행사 리뷰","resultKo":"","approvalNoteKo":""},{"id":"CV-012","date":"2026-12-14","type":"Ý tưởng","area":"Hỗ trợ DST","title":"Nhóm Zalo & Fanpage cung cấp content cho HM, HP","detail":"EMA lập nhóm Zalo, Fanpage cung cấp content, hình ảnh để HM, HP xây dựng thương hiệu cá nhân và bán hàng","support":"Mr Tấn (BODs)","partner":"DST Hà Nội; EMA Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"Đã duyệt","approvedBy":"Mr Tấn (BODs)","approvedDate":"2026-12-14","approvalNote":"Báo cáo cùng DST Team → Thông qua, yêu cầu triển khai","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"HM·HP 콘텐츠 제공용 Zalo 그룹 & 팬페이지","detailKo":"EMA가 Zalo 그룹·팬페이지를 운영하여 HM, HP의 개인 브랜딩 및 판매용 콘텐츠·이미지 제공","resultKo":"","approvalNoteKo":"DST 팀과 함께 보고 → 승인, 실행 지시"},{"id":"CV-013","date":"2026-12-14","type":"Ý tưởng","area":"Hỗ trợ DST","title":"Bộ concept chủ đề cho HM, HP","detail":"EMA xây dựng bộ concept theo chủ đề để HM, HP sử dụng","support":"Mr Tấn (BODs)","partner":"DST Hà Nội; EMA Hà Nội","status":"Chưa bắt đầu","progress":"","deadline":"","approval":"Đã duyệt","approvedBy":"Mr Tấn (BODs)","approvedDate":"2026-12-14","approvalNote":"Báo cáo cùng DST Team → Thông qua, yêu cầu triển khai","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"HM·HP용 주제별 컨셉 세트","detailKo":"EMA가 HM, HP가 활용할 주제별 컨셉 세트 제작","resultKo":"","approvalNoteKo":"DST 팀과 함께 보고 → 승인, 실행 지시"},{"id":"CV-014","date":"2026-12-14","type":"Ý tưởng","area":"Hỗ trợ DST","title":"Content & hình ảnh tuyển dụng HP","detail":"EMA cung cấp content, hình ảnh tuyển dụng HP cho DST","support":"Mr Tấn (BODs)","partner":"DST Hà Nội; EMA Hà Nội","status":"Chưa bắt đầu","progress":"","deadline":"","approval":"Đã duyệt","approvedBy":"Mr Tấn (BODs)","approvedDate":"2026-12-14","approvalNote":"Báo cáo cùng DST Team → Thông qua, yêu cầu triển khai","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"HP 채용 콘텐츠 및 이미지","detailKo":"EMA가 DST에 HP 채용용 콘텐츠·이미지 제공","resultKo":"","approvalNoteKo":"DST 팀과 함께 보고 → 승인, 실행 지시"},{"id":"CV-015","date":"2026-12-14","type":"Ý tưởng","area":"Sự kiện & Truyền thông","title":"Talkshow chia sẻ HM, HP","detail":"EMA tổ chức chương trình talkshow chia sẻ giữa HM và HP\n16/12: Mr Lộc yêu cầu triển khai talkshow sau đào tạo","support":"Mr Tấn (BODs)","partner":"DST Hà Nội; EMA Hà Nội","status":"Chưa bắt đầu","progress":"","deadline":"","approval":"Đã duyệt","approvedBy":"Mr Tấn (BODs)","approvedDate":"2026-12-14","approvalNote":"Báo cáo cùng DST Team → Thông qua, yêu cầu triển khai","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"2026-12-21","titleKo":"HM·HP 경험 공유 토크쇼","detailKo":"EMA가 HM과 HP 간 경험 공유 토크쇼 개최\n12/16: Mr Lộc, 교육 후 토크쇼 실행 지시","resultKo":"","approvalNoteKo":"DST 팀과 함께 보고 → 승인, 실행 지시"},{"id":"CV-016","date":"2026-12-16","type":"Hoạt động","area":"Đào tạo HP","title":"Đào tạo HP thực chiến tại booth Goldmark City","detail":"Hỗ trợ DST tổ chức booth sales tại Goldmark City\nĐào tạo HP về sản phẩm và cách tổ chức chương trình tại booth","support":"DST Team","partner":"EMA Hà Nội; DST Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"CV-002","images":"","links":"","files":"","remind":"","titleKo":"Goldmark City 부스 HP 실전 교육","detailKo":"DST의 Goldmark City 판매 부스 운영 지원\n부스에서 HP 대상 제품 및 행사 운영 교육","resultKo":"","approvalNoteKo":""},{"id":"CV-017","date":"2026-12-16","type":"Triển khai","area":"Hỗ trợ DST","title":"Website Content Hub HM, HP Ver 1.0","detail":"Xây dựng website kho content, hình ảnh cho HM, HP","support":"","partner":"EMA Hà Nội","status":"Đang thực hiện","progress":"","deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"Đã trình bày Ver 1.0 tại họp EMA 16/12","star":false,"parent":"CV-012","images":"","links":"Coway Vina Hub | https://emacoway.github.io/cowayvinahub/","files":"","remind":"","titleKo":"HM·HP 콘텐츠 허브 웹사이트 Ver 1.0","detailKo":"HM, HP용 콘텐츠·이미지 저장소 웹사이트 구축","resultKo":"12/16 EMA 회의에서 Ver 1.0 발표","approvalNoteKo":""},{"id":"CV-018","date":"2026-12-16","type":"Họp & Báo cáo","area":"Nội bộ EMA","title":"Họp EMA – trình bày sản phẩm số","detail":"Trình bày Website E-Learning, Chatbot AI Ver 1.0\nTrình bày Website Content Hub HM, HP Ver 1.0\nMr Tấn truyền đạt ý tưởng xây dựng video của Mr Jeong\nMr Lộc yêu cầu triển khai Talkshow sau đào tạo","support":"Mr Tấn (BODs)","partner":"EMA Team","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"EMA 회의 – 디지털 결과물 발표","detailKo":"이러닝 웹사이트, AI 챗봇 Ver 1.0 발표\nHM·HP 콘텐츠 허브 웹사이트 Ver 1.0 발표\nMr Tấn, Mr Jeong의 영상 제작 아이디어 전달\nMr Lộc, 교육 후 토크쇼 실행 지시","resultKo":"","approvalNoteKo":""},{"id":"CV-019","date":"2026-12-16","type":"Triển khai","area":"Sự kiện & Truyền thông","title":"Video theo ý tưởng Mr Jeong","detail":"Nhiệm vụ nhận tại họp EMA 16/12 (Mr Tấn truyền đạt)\nCần chốt nội dung và deadline","support":"Mr Tấn (BODs)","partner":"EMA Team","status":"Chưa bắt đầu","progress":"","deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"CV-018","images":"","links":"","files":"","remind":"2026-12-21","titleKo":"Mr Jeong 아이디어 기반 영상 제작","detailKo":"12/16 EMA 회의에서 받은 과제 (Mr Tấn 전달)\n내용 및 마감일 확정 필요","resultKo":"","approvalNoteKo":""}],"days":[{"date":"2026-11-18","kind":"Đi làm","start":"","end":"","ot":"","place":"VP Hà Nội","note":"Onboarding"},{"date":"2026-11-21","kind":"Đào tạo","start":"","end":"","ot":"","place":"","note":"Hỗ trợ lớp HP Basic"},{"date":"2026-12-05","kind":"Sự kiện","start":"","end":"","ot":"","place":"","note":"COM Hà Nội – MC"},{"date":"2026-12-10","kind":"Đào tạo","start":"","end":"","ot":"","place":"","note":"Đứng lớp HP Basic 1 ngày"},{"date":"2026-12-11","kind":"Sự kiện","start":"","end":"","ot":"","place":"","note":"Mini talkshow HM – HP"},{"date":"2026-12-16","kind":"Sự kiện","start":"","end":"","ot":"","place":"Goldmark City","note":"Booth sales – đào tạo thực chiến"}],"plans":[{"id":"KH-001","date":"2026-12-21","time":"","title":"Họp EMA – DST định kỳ (dự kiến)","place":"","note":"Theo nhịp họp thứ Hai (07/12, 14/12)","done":false,"titleKo":"EMA – DST 정기 회의 (예정)"},{"id":"KH-002","date":"2027-01-17","time":"","title":"Đánh giá kết thúc thử việc (dự kiến)","place":"","note":"Sửa lại ngày theo hợp đồng thử việc","done":false,"titleKo":"수습 종료 평가 (예정)"}]}</script>
+<script type="application/json" id="seed">{"profile":{"name":"Nguyễn Đức Lương","role":"Nhân viên EMA (thử việc)","team":"EMA","office":"Hà Nội","onboard":"2026-11-18","probationEnd":"2027-01-17","manager":"","email":"luongnd@cowayvina.com.vn","tagline":"Đào tạo HP · E-Learning · Hỗ trợ DST","avatar":"","workdays":"T2-T6","autoWork":"Có","roleKo":"EMA 직원 (수습)","taglineKo":"HP 교육 · 이러닝 · DST 지원"},"items":[{"id":"CV-001","date":"2026-11-21","type":"Hoạt động","area":"Đào tạo HP","title":"Hỗ trợ lớp đào tạo HP Basic (1 ngày)","detail":"Hỗ trợ và cùng tham gia lớp đào tạo HP Basic","partner":"EMA Hà Nội; DST Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"HP Basic 교육(1일) 지원","detailKo":"HP Basic 교육 과정 지원 및 참여","resultKo":"","approvalNoteKo":"","assigner":"","helper":"Mr Huỳnh Nguyên Lộc (EMA)"},{"id":"CV-002","date":"2026-11-23","type":"Ý tưởng","area":"Đào tạo HP","title":"Cải tiến chương trình đào tạo HP Basic","detail":"Rút gọn: 2 ngày → 1 ngày → 1 buổi\nOffline → E-Learning + thực chiến\nĐào tạo 1 chiều → trò chơi, tương tác\nĐào tạo HM, thêm hoạt động thực hành, khích lệ HP (vinh danh, talkshow, livestream, chia sẻ…)","partner":"EMA Hà Nội","status":"Đang thực hiện","progress":"","deadline":"","approval":"Đã duyệt","approvedBy":"Mr Jeong, Mr Tấn (BODs)","approvedDate":"2026-12-09","approvalNote":"Báo cáo với BODs (Mr Jeong, Mr Tấn) và EMA (Mr Lộc, Mr Sắm, Ms Kiều Anh) → Thông qua, yêu cầu triển khai","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"HP Basic 교육 과정 개선","detailKo":"과정 단축: 2일 → 1일 → 반나절\n오프라인 → 이러닝 + 실전 교육\n일방향 교육 → 게임·상호작용 방식\nHM 교육, 실습 활동 추가 및 HP 동기부여(시상, 토크쇼, 라이브 방송, 경험 공유 등)","resultKo":"","approvalNoteKo":"BODs(Mr Jeong, Mr Tấn) 및 EMA(Mr Lộc, Mr Sắm, Ms Kiều Anh)에 보고 → 승인, 실행 지시","assigner":"Mr Tấn (BODs)","helper":""},{"id":"CV-003","date":"2026-11-24","type":"Triển khai","area":"E-Learning & Số hóa","title":"Xây dựng bài giảng & website E-Learning","detail":"Xây dựng và test bài giảng E-Learning: CCP, Quy chế tuân thủ, Dữ liệu cá nhân","partner":"EMA Hà Nội","status":"Đang thực hiện","progress":"","deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"Đã trình bày Website E-Learning tại họp EMA 16/12","star":true,"parent":"CV-002","images":"","links":"Website E-Learning | https://emacoway.github.io/cowayelearning/","files":"","remind":"","titleKo":"이러닝 강의 및 웹사이트 구축","detailKo":"이러닝 강의 제작 및 테스트: CCP, 컴플라이언스 규정, 개인정보 보호","resultKo":"12/16 EMA 회의에서 이러닝 웹사이트 발표","approvalNoteKo":"","assigner":"","helper":""},{"id":"CV-004","date":"2026-11-26","type":"Triển khai","area":"E-Learning & Số hóa","title":"Hệ thống FAQ & Chatbot AI","detail":"Xây dựng bộ 1.400 câu hỏi FAQ\nXây dựng cấu trúc Chatbot AI Ver 1.0","partner":"EMA Hà Nội","status":"Đang thực hiện","progress":"","deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"Đã trình bày Chatbot AI Ver 1.0 tại họp EMA 16/12","star":true,"parent":"","images":"","links":"FAQ Coway | https://emacoway.github.io/cowayfaq/index.html\nTrợ lý AI | https://emacoway.github.io/cowayfaq/index.html#tro-ly","files":"","remind":"","titleKo":"FAQ 시스템 및 AI 챗봇","detailKo":"FAQ 1,400문항 구축\nAI 챗봇 Ver 1.0 구조 설계","resultKo":"12/16 EMA 회의에서 AI 챗봇 Ver 1.0 발표","approvalNoteKo":"","assigner":"","helper":""},{"id":"CV-005","date":"2026-12-01","type":"Triển khai","area":"Đào tạo HP","title":"Chương trình đào tạo HP Basic 1 ngày","detail":"Xây dựng chương trình đào tạo HP Basic rút gọn còn 1 ngày","partner":"EMA Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"Đã áp dụng ở lớp đào tạo ngày 10/12 (CV-009)","star":false,"parent":"CV-002","images":"","links":"","files":"","remind":"","titleKo":"HP Basic 1일 교육 과정","detailKo":"HP Basic 교육 과정을 1일로 단축하여 설계","resultKo":"12/10 교육에 적용 (CV-009)","approvalNoteKo":"","assigner":"","helper":""},{"id":"CV-006","date":"2026-12-01","type":"Triển khai","area":"Đào tạo HP","title":"Chương trình After Training HP","detail":"Xây dựng hoạt động duy trì sau đào tạo cho HP","partner":"EMA Hà Nội; DST Hà Nội","status":"Đang thực hiện","progress":"","deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"Đã tổ chức Mini talkshow HM – HP ngày 11/12 (CV-010)","star":false,"parent":"CV-002","images":"","links":"","files":"","remind":"","titleKo":"HP 사후 교육(After Training) 프로그램","detailKo":"교육 후 HP 유지·관리 활동 설계","resultKo":"12/11 HM–HP 미니 토크쇼 개최 (CV-010)","approvalNoteKo":"","assigner":"","helper":""},{"id":"CV-007","date":"2026-12-05","type":"Hoạt động","area":"Sự kiện & Truyền thông","title":"Chương trình COM Hà Nội","detail":"Phối hợp DST tổ chức chương trình COM Hà Nội\nPhụ trách: kịch bản, video, slide, tổng duyệt\nMC chương trình","partner":"DST Hà Nội; EMA Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"COM 하노이 행사","detailKo":"DST와 협력하여 COM 하노이 행사 진행\n담당: 대본, 영상, 슬라이드, 리허설\n행사 MC","resultKo":"","approvalNoteKo":"","assigner":"Mr Tấn (BODs)","helper":""},{"id":"CV-008","date":"2026-12-07","type":"Họp & Báo cáo","area":"Hỗ trợ DST","title":"Họp EMA – DST (07/12)","detail":"Theo dõi, cập nhật tình hình hoạt động DST\nĐề xuất cải tiến hỗ trợ DST","partner":"DST Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"EMA – DST 회의 (12/7)","detailKo":"DST 활동 현황 점검 및 업데이트\nDST 지원 개선 방안 제안","resultKo":"","approvalNoteKo":"","assigner":"Mr Tấn (BODs)","helper":""},{"id":"CV-009","date":"2026-12-10","type":"Hoạt động","area":"Đào tạo HP","title":"Trực tiếp đào tạo HP Basic 1 ngày","detail":"Trực tiếp đứng lớp đào tạo HP Basic theo chương trình mới 1 ngày","partner":"EMA Hà Nội; DST Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":true,"parent":"CV-002","images":"","links":"","files":"","remind":"","titleKo":"HP Basic 1일 교육 직접 진행","detailKo":"새 1일 과정으로 HP Basic 교육 직접 강의","resultKo":"","approvalNoteKo":"","assigner":"","helper":""},{"id":"CV-010","date":"2026-12-11","type":"Hoạt động","area":"Đào tạo HP","title":"Mini talkshow HM – HP sau đào tạo","detail":"Phối hợp HM tổ chức mini talkshow sau đào tạo cho HP","partner":"EMA Hà Nội; DST Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"CV-002","images":"","links":"","files":"","remind":"","titleKo":"교육 후 HM – HP 미니 토크쇼","detailKo":"HM과 협력하여 HP 대상 교육 후 미니 토크쇼 진행","resultKo":"","approvalNoteKo":"","assigner":"","helper":"SHM Phạm Thị Tuyết Mai (DST)"},{"id":"CV-011","date":"2026-12-14","type":"Họp & Báo cáo","area":"Hỗ trợ DST","title":"Họp EMA – DST (14/12)","detail":"Theo dõi, cập nhật tình hình hoạt động DST\nThống nhất kế hoạch đào tạo HP 10/12\nReview chương trình COM Hà Nội","partner":"DST Hà Nội; EMA Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"EMA – DST 회의 (12/14)","detailKo":"DST 활동 현황 점검 및 업데이트\n12/10 HP 교육 계획 확정\nCOM 하노이 행사 리뷰","resultKo":"","approvalNoteKo":"","assigner":"Mr Tấn (BODs)","helper":""},{"id":"CV-012","date":"2026-12-14","type":"Ý tưởng","area":"Hỗ trợ DST","title":"Nhóm Zalo & Fanpage cung cấp content cho HM, HP","detail":"EMA lập nhóm Zalo, Fanpage cung cấp content, hình ảnh để HM, HP xây dựng thương hiệu cá nhân và bán hàng","partner":"DST Hà Nội; EMA Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"Đã duyệt","approvedBy":"Mr Tấn (BODs)","approvedDate":"2026-12-14","approvalNote":"Báo cáo cùng DST Team → Thông qua, yêu cầu triển khai","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"HM·HP 콘텐츠 제공용 Zalo 그룹 & 팬페이지","detailKo":"EMA가 Zalo 그룹·팬페이지를 운영하여 HM, HP의 개인 브랜딩 및 판매용 콘텐츠·이미지 제공","resultKo":"","approvalNoteKo":"DST 팀과 함께 보고 → 승인, 실행 지시","assigner":"Mr Tấn (BODs)","helper":""},{"id":"CV-013","date":"2026-12-14","type":"Ý tưởng","area":"Hỗ trợ DST","title":"Bộ concept chủ đề cho HM, HP","detail":"EMA xây dựng bộ concept theo chủ đề để HM, HP sử dụng","partner":"DST Hà Nội; EMA Hà Nội","status":"Chưa bắt đầu","progress":"","deadline":"","approval":"Đã duyệt","approvedBy":"Mr Tấn (BODs)","approvedDate":"2026-12-14","approvalNote":"Báo cáo cùng DST Team → Thông qua, yêu cầu triển khai","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"HM·HP용 주제별 컨셉 세트","detailKo":"EMA가 HM, HP가 활용할 주제별 컨셉 세트 제작","resultKo":"","approvalNoteKo":"DST 팀과 함께 보고 → 승인, 실행 지시","assigner":"Mr Tấn (BODs)","helper":""},{"id":"CV-014","date":"2026-12-14","type":"Ý tưởng","area":"Hỗ trợ DST","title":"Content & hình ảnh tuyển dụng HP","detail":"EMA cung cấp content, hình ảnh tuyển dụng HP cho DST","partner":"DST Hà Nội; EMA Hà Nội","status":"Chưa bắt đầu","progress":"","deadline":"","approval":"Đã duyệt","approvedBy":"Mr Tấn (BODs)","approvedDate":"2026-12-14","approvalNote":"Báo cáo cùng DST Team → Thông qua, yêu cầu triển khai","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"HP 채용 콘텐츠 및 이미지","detailKo":"EMA가 DST에 HP 채용용 콘텐츠·이미지 제공","resultKo":"","approvalNoteKo":"DST 팀과 함께 보고 → 승인, 실행 지시","assigner":"Mr Tấn (BODs)","helper":""},{"id":"CV-015","date":"2026-12-14","type":"Ý tưởng","area":"Sự kiện & Truyền thông","title":"Talkshow chia sẻ HM, HP","detail":"EMA tổ chức chương trình talkshow chia sẻ giữa HM và HP\n16/12: Mr Lộc yêu cầu triển khai talkshow sau đào tạo","partner":"DST Hà Nội; EMA Hà Nội","status":"Chưa bắt đầu","progress":"","deadline":"","approval":"Đã duyệt","approvedBy":"Mr Tấn (BODs)","approvedDate":"2026-12-14","approvalNote":"Báo cáo cùng DST Team → Thông qua, yêu cầu triển khai","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"2026-12-21","titleKo":"HM·HP 경험 공유 토크쇼","detailKo":"EMA가 HM과 HP 간 경험 공유 토크쇼 개최\n12/16: Mr Lộc, 교육 후 토크쇼 실행 지시","resultKo":"","approvalNoteKo":"DST 팀과 함께 보고 → 승인, 실행 지시","assigner":"Mr Tấn (BODs)","helper":""},{"id":"CV-016","date":"2026-12-16","type":"Hoạt động","area":"Đào tạo HP","title":"Đào tạo HP thực chiến tại booth Goldmark City","detail":"Hỗ trợ DST tổ chức booth sales tại Goldmark City\nĐào tạo HP về sản phẩm và cách tổ chức chương trình tại booth","partner":"EMA Hà Nội; DST Hà Nội","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"CV-002","images":"","links":"","files":"","remind":"","titleKo":"Goldmark City 부스 HP 실전 교육","detailKo":"DST의 Goldmark City 판매 부스 운영 지원\n부스에서 HP 대상 제품 및 행사 운영 교육","resultKo":"","approvalNoteKo":"","assigner":"","helper":"DST Team"},{"id":"CV-017","date":"2026-12-16","type":"Triển khai","area":"Hỗ trợ DST","title":"Website Content Hub HM, HP Ver 1.0","detail":"Xây dựng website kho content, hình ảnh cho HM, HP","partner":"EMA Hà Nội","status":"Đang thực hiện","progress":"","deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"Đã trình bày Ver 1.0 tại họp EMA 16/12","star":false,"parent":"CV-012","images":"","links":"Coway Vina Hub | https://emacoway.github.io/cowayvinahub/","files":"","remind":"","titleKo":"HM·HP 콘텐츠 허브 웹사이트 Ver 1.0","detailKo":"HM, HP용 콘텐츠·이미지 저장소 웹사이트 구축","resultKo":"12/16 EMA 회의에서 Ver 1.0 발표","approvalNoteKo":"","assigner":"","helper":""},{"id":"CV-018","date":"2026-12-16","type":"Họp & Báo cáo","area":"Nội bộ EMA","title":"Họp EMA – trình bày sản phẩm số","detail":"Trình bày Website E-Learning, Chatbot AI Ver 1.0\nTrình bày Website Content Hub HM, HP Ver 1.0\nMr Tấn truyền đạt ý tưởng xây dựng video của Mr Jeong\nMr Lộc yêu cầu triển khai Talkshow sau đào tạo","partner":"EMA Team","status":"Hoàn thành","progress":100,"deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":true,"parent":"","images":"","links":"","files":"","remind":"","titleKo":"EMA 회의 – 디지털 결과물 발표","detailKo":"이러닝 웹사이트, AI 챗봇 Ver 1.0 발표\nHM·HP 콘텐츠 허브 웹사이트 Ver 1.0 발표\nMr Tấn, Mr Jeong의 영상 제작 아이디어 전달\nMr Lộc, 교육 후 토크쇼 실행 지시","resultKo":"","approvalNoteKo":"","assigner":"Mr Tấn (BODs)","helper":""},{"id":"CV-019","date":"2026-12-16","type":"Triển khai","area":"Sự kiện & Truyền thông","title":"Video theo ý tưởng Mr Jeong","detail":"Nhiệm vụ nhận tại họp EMA 16/12 (Mr Tấn truyền đạt)\nCần chốt nội dung và deadline","partner":"EMA Team","status":"Chưa bắt đầu","progress":"","deadline":"","approval":"","approvedBy":"","approvedDate":"","approvalNote":"","result":"","star":false,"parent":"CV-018","images":"","links":"","files":"","remind":"2026-12-21","titleKo":"Mr Jeong 아이디어 기반 영상 제작","detailKo":"12/16 EMA 회의에서 받은 과제 (Mr Tấn 전달)\n내용 및 마감일 확정 필요","resultKo":"","approvalNoteKo":"","assigner":"Mr Tấn (BODs)","helper":""}],"days":[{"date":"2026-11-18","kind":"Đi làm","start":"","end":"","ot":"","place":"VP Hà Nội","note":"Onboarding"},{"date":"2026-11-21","kind":"Đào tạo","start":"","end":"","ot":"","place":"","note":"Hỗ trợ lớp HP Basic"},{"date":"2026-12-05","kind":"Sự kiện","start":"","end":"","ot":"","place":"","note":"COM Hà Nội – MC"},{"date":"2026-12-10","kind":"Đào tạo","start":"","end":"","ot":"","place":"","note":"Đứng lớp HP Basic 1 ngày"},{"date":"2026-12-11","kind":"Sự kiện","start":"","end":"","ot":"","place":"","note":"Mini talkshow HM – HP"},{"date":"2026-12-16","kind":"Sự kiện","start":"","end":"","ot":"","place":"Goldmark City","note":"Booth sales – đào tạo thực chiến"}],"plans":[{"id":"KH-001","date":"2026-12-21","time":"","title":"Họp EMA – DST định kỳ (dự kiến)","place":"","note":"Theo nhịp họp thứ Hai (07/12, 14/12)","done":false,"titleKo":"EMA – DST 정기 회의 (예정)"},{"id":"KH-002","date":"2027-01-17","time":"","title":"Đánh giá kết thúc thử việc (dự kiến)","place":"","note":"Sửa lại ngày theo hợp đồng thử việc","done":false,"titleKo":"수습 종료 평가 (예정)"}]}</script>
 <script>
 /* =====================================================================
  *  WEBSITE THEO DÕI TIẾN ĐỘ CÔNG VIỆC — v1.0
@@ -527,9 +615,10 @@ const CONFIG = {
 
 /* ================== 2. DANH MỤC ================== */
 const TYPES = [
-  { k: 'Hoạt động', ic: 'zap' }, { k: 'Ý tưởng', ic: 'bulb' }, { k: 'Đề xuất', ic: 'send' },
-  { k: 'Triển khai', ic: 'rocket' }, { k: 'Họp & Báo cáo', ic: 'users' }
+  { k: 'Hoạt động', ic: 'zap', c: '#2563eb' }, { k: 'Ý tưởng', ic: 'bulb', c: '#f59e0b' }, { k: 'Đề xuất', ic: 'send', c: '#8b5cf6' },
+  { k: 'Triển khai', ic: 'rocket', c: '#10b981' }, { k: 'Họp & Báo cáo', ic: 'users', c: '#ec4899' }
 ];
+const PLAN_C = '#64748b';
 const AREAS = [
   { k: 'Đào tạo HP', c: '#257de0', ic: 'grad' },
   { k: 'E-Learning & Số hóa', c: '#f47230', ic: 'monitor' },
@@ -551,6 +640,13 @@ const DAYKIND = [
 ];
 const OFF = ['Nghỉ phép', 'Nghỉ lễ', 'Nghỉ khác'];
 const IDEA_TYPES = ['Ý tưởng', 'Đề xuất'];
+/** Ba vai trò, mỗi vai trò một màu riêng */
+const ROLES = [
+  { k: 'assigner', l: 'Chỉ đạo / Giao việc', c: '#b91c1c', bg: '#fee2e2', ic: 'send', ph: 'VD: Mr Tấn (BODs)' },
+  { k: 'partner', l: 'Bộ phận', c: '#1d4ed8', bg: '#dbeafe', ic: 'users', ph: 'VD: EMA Hà Nội; DST Hà Nội' },
+  { k: 'helper', l: 'Hỗ trợ', c: '#047857', bg: '#d1fae5', ic: 'hand', ph: 'VD: Mr Huỳnh Nguyên Lộc (EMA)' }
+];
+const LEAD_RE = /BOD|giám đốc|director|trưởng|manager|\bGĐ\b/i;
 
 /* ================== 3. ICONS ================== */
 const P = {
@@ -626,7 +722,7 @@ const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], WDK = ['일', '월', '화
 const wd = s => (LANG === 'ko' ? WDK : WD)[toDate(s).getDay()];
 const initials = n => (n || '?').trim().split(/\s+/).slice(-2).map(w => w[0]).join('').toUpperCase();
 const area = k => AREAS.find(a => a.k === k) || { k: k || 'Khác', c: '#8a94a6', ic: 'folder' };
-const typ = k => TYPES.find(t => t.k === k) || { k: k || 'Khác', ic: 'circle' };
+const typ = k => TYPES.find(t => t.k === k) || { k: k || 'Khác', ic: 'circle', c: '#94a3b8' };
 const stat = k => STATUS.find(s => s.k === k) || { k: k || 'Chưa cập nhật', cl: 'st-wait', ic: 'circle' };
 const kind = k => DAYKIND.find(x => x.k === k) || DAYKIND[7];
 const isDone = it => it.status === 'Hoàn thành' || it.status === 'Hủy';
@@ -687,8 +783,11 @@ const REMOTE = !!CONFIG.API_URL;
 
 function normalizeData(d) {
   d = d || {};
-  const items = (d.items || []).map(x => Object.assign({ id: '', date: '', type: '', area: '', title: '', detail: '', support: '', partner: '', status: '', progress: '', deadline: '', approval: '', approvedBy: '', approvedDate: '', approvalNote: '', result: '', star: false, parent: '', images: '', links: '', files: '', remind: '', endDate: '', projects: '' }, x));
-  items.forEach(x => { x.star = x.star === true || /^(★|x|true|có|1)$/i.test(String(x.star).trim()); });
+  const items = (d.items || []).map(x => Object.assign({ id: '', date: '', type: '', area: '', title: '', detail: '', support: '', partner: '', status: '', progress: '', deadline: '', approval: '', approvedBy: '', approvedDate: '', approvalNote: '', result: '', star: false, parent: '', images: '', links: '', files: '', remind: '', endDate: '', projects: '', assigner: '', helper: '' }, x));
+  items.forEach(x => {
+    x.star = x.star === true || /^(★|x|true|có|1)$/i.test(String(x.star).trim());
+    if (!x.assigner && !x.helper && x.support) { if (LEAD_RE.test(x.support)) x.assigner = x.support; else x.helper = x.support; }
+  });
   const days = (d.days || []).filter(x => x.date);
   const plans = (d.plans || []).map(x => Object.assign({ id: '', date: '', time: '', title: '', place: '', note: '', done: false, endDate: '', endTime: '' }, x));
   plans.forEach(x => { x.done = x.done === true || /^(có|x|true|1|✓)$/i.test(String(x.done).trim()); });
@@ -819,7 +918,7 @@ function progressOf(it) {
 function workdaySet() { return S.data.profile.workdays === 'T2-T7' ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5]; }
 function dayInfo(s) {
   const rec = S.data.days.find(d => d.date === s);
-  if (rec) return { kind: rec.kind, rec };
+  if (rec) return { kind: rec.kind || 'Đi làm', rec };
   const p = S.data.profile;
   if (String(p.autoWork || 'Có') !== 'Không' && p.onboard && s >= p.onboard && s <= today() && workdaySet().includes(toDate(s).getDay()))
     return { kind: 'Đi làm', auto: true };
@@ -862,7 +961,7 @@ function filtered() {
     (!f.area || it.area === f.area) && (!f.type || (f.type === 'IDEA' ? IDEA_TYPES.includes(it.type) : it.type === f.type)) &&
     (!f.status || (f.status === 'OPEN' ? !isDone(it) : f.status === 'APPROVED' ? it.approval === 'Đã duyệt' : it.status === f.status)) &&
     (!f.star || it.star) &&
-    (!q || normKey([it.id, it.title, it.detail, it.result, it.support, it.partner, it.titleKo, it.detailKo].join(' ')).includes(q))
+    (!q || normKey([it.id, it.title, it.detail, it.result, it.assigner, it.helper, it.partner, it.titleKo, it.detailKo].join(' ')).includes(q))
   ).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 }
 
@@ -898,7 +997,7 @@ const KO = {
   // chi tiết
   'Ngày': '날짜', 'Chỉ đạo / Hỗ trợ': '지시 / 지원', 'Phối hợp': '협업 부서', 'Nội dung': '내용', 'Kết quả': '결과', 'Website / Link': '웹사이트 / 링크',
   'Báo cáo / File': '보고서 / 파일', 'Thuộc': '상위 항목', 'Việc triển khai': '실행 업무', 'Mở tab mới': '새 탭에서 열기', 'Đã sao chép link việc này': '링크가 복사되었습니다',
-  'Tài liệu ': '자료', 'Sao chép link': '링크 복사', 'Link dự án': '프로젝트 링크', 'Chưa có link dự án': '프로젝트 링크가 없습니다', 'Thời gian': '기간',
+  'Tài liệu ': '자료', 'Sao chép link': '링크 복사', 'mục khác': '건 더보기', 'Bấm vào ngày để xem hết': '날짜를 누르면 전체 보기', 'Chỉ đạo / Giao việc': '지시 / 업무 배정', 'Bộ phận': '부서', 'Hỗ trợ': '지원', 'được duyệt': '승인', 'Ý tưởng ': '아이디어', 'Mảng': '분야', 'Loại ngày': '근무 구분', 'Không đánh dấu = đi làm': '표시 없음 = 정상 출근', 'Link dự án': '프로젝트 링크', 'Chưa có link dự án': '프로젝트 링크가 없습니다', 'Thời gian': '기간',
   // báo cáo in
   'Báo cáo tiến độ công việc': '업무 진행 보고서', 'Onboarding': '입사일', 'Ngày lập': '작성일', 'Việc quan trọng': '중요 업무', 'Loại': '유형', 'Trạng thái': '상태', 'Phê duyệt / Kết quả': '승인 / 결과', 'Kế hoạch sắp tới': '예정 계획'
 };
@@ -922,10 +1021,19 @@ const ST_ORDER = ['Hoàn thành', 'Đang thực hiện', 'Tạm dừng', 'Chưa 
 const stKey = it => STATUS.find(s => s.k === it.status) ? it.status : 'Chưa bắt đầu';
 const statusPill = k => { const s = stat(k); return `<span class="pill ${s.cl}">${ic(s.ic)}${esc(tr(s.k))}</span>`; };
 const areaTag = k => { const a = area(k); return `<span class="tag"><i class="dot" style="background:${a.c}"></i>${esc(tr(a.k))}</span>`; };
-const typeTag = k => { const x = typ(k); return `<span class="typ">${ic(x.ic, 'sm')}${esc(tr(x.k))}</span>`; };
+const typeTag = (k, color) => { const x = typ(k); return `<span class="typ ${color ? 'lit' : ''}" ${color ? `style="--c:${color}"` : ''}>${ic(x.ic, 'sm')}${esc(tr(x.k))}</span>`; };
 const starBtn = it => S.admin
   ? `<button class="starbtn ${it.star ? 'on' : ''}" data-act="star" data-id="${esc(it.id)}" title="Đánh dấu quan trọng">${ic('star')}</button>`
   : (it.star ? `<span class="starbtn on" title="${esc(tr('Quan trọng'))}">${ic('star')}</span>` : '');
+const splitNames = v => String(v || '').split(/[;,\n]/).map(x => x.trim()).filter(Boolean);
+function roleChips(it, compact) {
+  return ROLES.filter(r => it[r.k]).map(r => splitNames(it[r.k]).map(n => `<span class="role" style="--rc:${r.c};--rb:${r.bg}" title="${esc(tr(r.l))}">${ic(r.ic, 'sm')}${compact ? '' : `<em>${esc(tr(r.l))}</em>`}${esc(n)}</span>`).join('')).join('');
+}
+function roleBlock(it) {
+  const rows = ROLES.filter(r => it[r.k]);
+  if (!rows.length) return '';
+  return `<div class="roles">${rows.map(r => `<div class="role-row" style="--rc:${r.c};--rb:${r.bg}"><span class="rl">${ic(r.ic, 'sm')}${esc(tr(r.l))}</span><div class="rv">${splitNames(it[r.k]).map(n => `<span class="role">${esc(n)}</span>`).join('')}</div></div>`).join('')}</div>`;
+}
 const starMark = it => it.star ? `<span style="color:var(--star)">★</span> ` : '';
 const firstImg = it => (parseLines(it.images)[0] || {}).url || '';
 const approvalTag = it => it.approval === 'Đã duyệt' ? `<span class="appr">${ic('award', 'sm')}${esc(tr('Đã duyệt'))}</span>`
@@ -949,6 +1057,7 @@ function workCard(it) {
       <div class="t">${esc(L(it, 'title'))}</div>
       ${det ? `<div class="d">${esc(det.split('\n').join(' · '))}</div>` : ''}
       ${progBar(it)}
+      ${ROLES.some(r => it[r.k]) ? `<div class="roles-c">${roleChips(it, true)}</div>` : ''}
       <div class="ft">${statusPill(it.status)}<span class="sp"></span>${counts(it)}<span>${dmy(it.date)}</span></div>
     </div></article>`;
 }
@@ -1035,7 +1144,8 @@ function vOverview() {
   </div>
   <div class="grid ov2 sec">
     <div class="card pad"><div class="sec-h"><div class="h2">${ic('check')}${esc(tr('Tiến độ chung'))}</div></div>${donut(all)}</div>
-    <div class="card pad"><div class="sec-h"><div class="h2">${ic('grid')}${esc(tr('Tiến độ theo mảng'))}</div><a href="#cong-viec" data-go="cong-viec?">${esc(tr('Xem tất cả'))} ${ic('right', 'sm')}</a></div>${areaBars(all)}</div>
+    <div class="card pad ov-bars"><div class="sec-h"><div class="h2">${ic('grid')}${esc(tr('Tiến độ theo mảng'))}</div><a href="#cong-viec" data-go="cong-viec?">${esc(tr('Xem tất cả'))} ${ic('right', 'sm')}</a></div>${areaBars(all)}</div>
+    <div class="card pad"><div class="sec-h"><div class="h2">${ic('bulb')}${esc(tr('Ý tưởng'))}</div><a href="#y-tuong" data-go="y-tuong">${esc(tr('Xem tất cả'))} ${ic('right', 'sm')}</a></div>${ideaDonut(ideas)}</div>
   </div>
   <div class="grid ov3 sec">
     <div class="card pad"><div class="sec-h"><div class="h2">${ic('tline')}${esc(tr('Việc theo tuần'))}<span class="sub" style="font-weight:400">· ${esc(tr('theo ngày bắt đầu'))}</span></div></div>${weekly(all, p.onboard)}</div>
@@ -1050,6 +1160,29 @@ function vOverview() {
         <div><div class="t">${esc(u.title)}</div><div class="m"><span>${wd(u.date)}</span>${u.tag}${u.time ? `<span>${ic('clock', 'sm')} ${esc(u.time)}</span>` : ''}</div></div><span></span></div>`).join('') : emptyBox('Chưa có lịch sắp tới', 'cal')}</div></div>
   </div>
   <p class="sub" style="text-align:center;margin-top:18px">${esc(tr('Bấm vào biểu đồ để xem chi tiết'))}</p>`;
+}
+function ring(segs, n, big, small, label) {
+  const r = 60, C = 2 * Math.PI * r; let off = 0;
+  const arcs = segs.map(s => {
+    const len = s.v / n * C, g = segs.length > 1 ? 2.5 : 0;
+    const a = `<circle r="${r}" cx="80" cy="80" fill="none" stroke="${s.c}" stroke-width="24" stroke-dasharray="${Math.max(0, len - g).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-tip="${esc(s.l)}: ${s.v} (${Math.round(s.v / n * 100)}%)" data-go="${s.go}" class="dseg"/>`;
+    off += len; return a;
+  }).join('');
+  return `<div class="donut"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(label)}"><g transform="rotate(-90 80 80)"><circle r="${r}" cx="80" cy="80" fill="none" stroke="#eef1f6" stroke-width="24"/>${arcs}</g>
+    <text x="80" y="82" text-anchor="middle" class="dn-v">${big}</text><text x="80" y="102" text-anchor="middle" class="dn-l">${esc(small)}</text></svg>
+    <div class="lg">${segs.map(s => `<div class="lg-i" data-go="${s.go}"><i style="background:${s.c}"></i><span>${esc(s.l)}</span><b>${s.v}</b></div>`).join('')}</div></div>`;
+}
+function ideaDonut(ideas) {
+  const n = ideas.length; if (!n) return emptyBox('Chưa có ý tưởng nào', 'bulb');
+  const st = [
+    ['Chờ duyệt', '#f59e0b', x => x.approval !== 'Đã duyệt' && x.approval !== 'Không duyệt' && x.status !== 'Hủy'],
+    ['Đã duyệt · chờ làm', '#38bdf8', x => x.approval === 'Đã duyệt' && !['Đang thực hiện', 'Hoàn thành', 'Hủy'].includes(x.status)],
+    ['Đang triển khai', '#2563eb', x => x.approval === 'Đã duyệt' && x.status === 'Đang thực hiện'],
+    ['Hoàn thành', '#16a34a', x => x.approval === 'Đã duyệt' && x.status === 'Hoàn thành'],
+    ['Không duyệt / Hủy', '#ef4444', x => x.approval === 'Không duyệt' || x.status === 'Hủy']
+  ].map(([l, c, f]) => ({ l: tr(l), c, v: ideas.filter(f).length, go: 'y-tuong' })).filter(s => s.v);
+  const appr = ideas.filter(x => x.approval === 'Đã duyệt').length;
+  return ring(st, n, `${appr}/${n}`, tr('được duyệt'), tr('Ý tưởng'));
 }
 function donut(all) {
   const n = all.length; if (!n) return emptyBox('Chưa có dữ liệu');
@@ -1207,7 +1340,7 @@ function vIdeas() {
   const card = it => {
     const k = kids(it.id), p = progressOf(it);
     return `<div class="card icard" data-act="open" data-id="${esc(it.id)}">
-      <div style="display:flex;gap:6px;align-items:center">${typeTag(it.type)}<span style="flex:1"></span>${starBtn(it)}</div>
+      <div style="display:flex;gap:6px;align-items:center">${typeTag(it.type, area(it.area).c)}<span style="flex:1"></span>${starBtn(it)}</div>
       <div class="t">${esc(L(it, 'title'))}</div>
       ${areaTag(it.area)}
       ${it.approvedBy ? `<div class="who">${ic('award', 'sm')}${esc(it.approvedBy)}${it.approvedDate ? ' · ' + dm(it.approvedDate) : ''}</div>` : `<div class="who">${ic('cal', 'sm')}${esc(tr('Đưa ra ngày'))} ${dmy(it.date)}</div>`}
@@ -1243,26 +1376,34 @@ function calMonthView() {
   for (let i = 0; i < cells; i++) {
     const s = addDays(start, i), out = s.slice(0, 7) !== S.calMonth, dw = toDate(s).getDay();
     const info = dayInfo(s), its = items().filter(x => covers(x, s)), pls = S.data.plans.filter(x => covers(x, s));
-    const c = info ? kind(info.kind) : null;
-    g += `<div class="cell ${out ? 'out' : ''} ${dw === 0 || dw === 6 ? 'we' : ''} ${s === td ? 'today' : ''}" data-act="day" data-d="${s}" title="${dmy(s)}${info ? ' · ' + esc(tr(info.kind)) : ''}">
-      <span class="n">${+s.slice(8)}</span>
-      ${info ? `<span class="k ${info.auto ? 'auto' : ''}" style="background:${c.bg};color:${c.fg}">${esc(tr(info.kind))}</span>` : ''}
-      ${(() => { const st = its.find(x => x.date === s), pl = pls.find(x => x.date === s); return st ? `<span class="ev">${esc(L(st, 'title'))}</span>` : pl ? `<span class="ev">${esc(L(pl, 'title'))}</span>` : info && info.rec && info.rec.note ? `<span class="ev">${esc(info.rec.note)}</span>` : ''; })()}
-      <span class="dots">${its.slice(0, 4).map(x => `<i style="background:${area(x.area).c}"></i>`).join('')}${pls.map(() => `<i style="background:#0a6ebd;border-radius:2px"></i>`).join('')}</span></div>`;
+    const c = info ? kind(info.kind) : null, special = info && info.kind !== 'Đi làm';
+    const all = [...its.map(x => ({ x, start: x.date === s })).sort((a, b) => b.start - a.start), ...pls.map(p => ({ p, start: p.date === s }))];
+    const hasNote = !!(info && info.rec && info.rec.note && LANG !== 'ko'), MAX = hasNote ? 2 : 3;
+    const shown = all.length > MAX ? all.slice(0, MAX - 1) : all, more = all.length - shown.length, one = shown.length >= 3 ? 'one' : '';
+    const evs = shown.map(e => e.x
+      ? `<div class="ev2 ${one} ${e.start ? '' : 'cont'}" style="--c:${typ(e.x.type).c}" data-act="open" data-id="${esc(e.x.id)}" title="${esc(tr(typ(e.x.type).k))}: ${esc(L(e.x, 'title'))}"><span class="t2">${e.start ? '' : '↳ '}${esc(L(e.x, 'title'))}</span></div>`
+      : `<div class="ev2 pl ${one} ${e.start ? '' : 'cont'}" style="--c:${PLAN_C}" ${S.admin ? `data-act="editplan" data-id="${esc(e.p.id)}"` : ''} title="${esc(L(e.p, 'title'))}">${ic('clock', 'sm')}<span class="t2">${e.p.time && e.start ? esc(e.p.time) + ' ' : ''}${esc(L(e.p, 'title'))}</span></div>`).join('')
+    const moreH = more ? `<div class="ev-more">+${more} ${esc(tr('mục khác'))}</div>` : '';
+    g += `<div class="cell ${out ? 'out' : ''} ${dw === 0 || dw === 6 ? 'we' : ''} ${s === td ? 'today' : ''}" data-act="day" data-d="${s}" title="${dmy(s)}${special ? ' · ' + esc(tr(info.kind)) : ''}">
+      <div class="ch"><span class="n">${+s.slice(8)}</span>${special ? `<span class="k" style="background:${c.bg};color:${c.fg}">${esc(tr(info.kind))}</span>` : ''}</div>
+      ${info && info.rec && info.rec.note && LANG !== 'ko' ? `<div class="dnote">${esc(info.rec.note)}</div>` : ''}
+      <div class="evs">${evs}</div>${moreH}</div>`;
   }
+  const typesUsed = TYPES.filter(t => items().some(x => x.type === t.k));
   return `<div class="cal-head"><button class="btn icon" data-act="month" data-v="-1">${ic('left')}</button><div class="mth">${esc(monthTitle(m, y))}</div><button class="btn icon" data-act="month" data-v="1">${ic('right')}</button>
       <button class="btn sm ghost" data-act="month" data-v="0">${esc(tr('Hôm nay'))}</button></div>
     <div class="mstats">${ms('Đi làm', st.work, 'Ngày công')}${ms('OT', st.ot, 'Giờ OT')}${ms('Công tác', st.kinds['Công tác'], 'Công tác')}${ms('Sự kiện', st.kinds['Sự kiện'], 'Sự kiện')}${ms('Đào tạo', st.kinds['Đào tạo'], 'Đào tạo')}${ms('Nghỉ phép', off, 'Nghỉ')}</div>
     <div class="card pad"><div class="cal">${g}</div>
-      <div class="legend">${DAYKIND.filter(k => k.k !== 'Nghỉ lễ').map(k => `<span><i style="background:${k.bg};border:1px solid ${k.fg}55"></i>${esc(tr(k.k === 'Nghỉ phép' ? 'Nghỉ phép / lễ' : k.k))}</span>`).join('')}<span><i style="border:1px dashed #1e40af"></i>${esc(tr('Đi làm (tự tính)'))}</span><span><i style="background:#0a6ebd;border-radius:2px;width:8px;height:8px"></i>${esc(tr('Kế hoạch'))}</span></div></div>
+      <div class="legend"><b>${esc(tr('Loại'))}:</b>${typesUsed.map(t => `<span><i style="background:${t.c}"></i>${esc(tr(t.k))}</span>`).join('')}<span><i style="background:${PLAN_C}"></i>${esc(tr('Kế hoạch'))}</span><span class="muted">· ${esc(tr('Bấm vào ngày để xem hết'))}</span></div>
+      <div class="legend" style="margin-top:6px"><b>${esc(tr('Loại ngày'))}:</b>${DAYKIND.filter(k => k.k !== 'Đi làm' && k.k !== 'Nghỉ lễ').map(k => `<span><i style="background:${k.bg};border:1px solid ${k.fg}55"></i>${esc(tr(k.k === 'Nghỉ phép' ? 'Nghỉ phép / lễ' : k.k))}</span>`).join('')}<span class="muted">· ${esc(tr('Không đánh dấu = đi làm'))}</span></div></div>
     ${monthSpecial()}`;
 }
 function monthSpecial() {
   const list = S.data.days.filter(d => d.date.startsWith(S.calMonth)).sort((a, b) => a.date.localeCompare(b.date));
   if (!list.length) return '';
-  return `<div class="card sec">${list.map(d => { const c = kind(d.kind); return `<div class="plan" data-act="day" data-d="${d.date}" style="cursor:pointer">
+  return `<div class="card sec">${list.map(d => { const c = kind(d.kind || 'Đi làm'), sp = d.kind && d.kind !== 'Đi làm'; return `<div class="plan" data-act="day" data-d="${d.date}" style="cursor:pointer">
     <div class="dbox"><b>${d.date.slice(8)}</b><small>${wd(d.date)}</small></div>
-    <div><div class="t"><span class="pill" style="background:${c.bg};color:${c.fg}">${esc(tr(d.kind))}</span> ${esc(d.note)}</div>
+    <div><div class="t">${sp ? `<span class="pill" style="background:${c.bg};color:${c.fg}">${esc(tr(d.kind))}</span> ` : ''}${esc(d.note)}</div>
     <div class="m">${d.start || d.end ? `<span>${ic('clock', 'sm')} ${esc(d.start)}–${esc(d.end)}</span>` : ''}${+d.ot ? `<span>OT ${esc(d.ot)}h</span>` : ''}${d.place ? `<span>${ic('pin', 'sm')} ${esc(d.place)}</span>` : ''}</div></div><span></span></div>`; }).join('')}</div>`;
 }
 function planView() {
@@ -1303,21 +1444,32 @@ function collect() {
   });
   return { web, files, imgs, proj };
 }
+/** Gom các sản phẩm theo công việc đã làm ra chúng (giữ nguyên thứ tự để chỉ số ảnh/file khớp) */
+function byItem(arr) {
+  const g = [];
+  arr.forEach((l, i) => { let last = g[g.length - 1]; if (!last || last.it.id !== l.it.id) { last = { it: l.it, list: [] }; g.push(last); } last.list.push({ ...l, i }); });
+  return g;
+}
+function docGroup(it, n, body) {
+  const a = area(it.area);
+  return `<section class="dgrp"><div class="dgrp-h" data-act="open" data-id="${esc(it.id)}" style="--c:${a.c}" title="${esc(L(it, 'title'))}">
+    <b>${esc(L(it, 'title'))}</b><span>${dm(it.date)} · ${esc(tr(a.k))}</span><em>${n} ${ic('right', 'sm')}</em></div><div class="dgrp-b">${body}</div></section>`;
+}
 function vDocs() {
   const c = collect(), tab = S.docTab;
   const seg = [['web', 'globe', 'Website', c.web.length], ['proj', 'folder', 'Link dự án', c.proj.length], ['file', 'file', 'Báo cáo', c.files.length], ['img', 'image', 'Hình ảnh', c.imgs.length]];
-  let body = '';
-  if (tab === 'web') body = c.web.length ? `<div class="sites">${c.web.map(l => { const h = hostOf(l.url); return `<a class="card site" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">
-      <div class="fav">${ic('globe', 'lg')}</div>
-      <div style="min-width:0;flex:1"><div class="t">${esc(l.label || h)}</div><div class="u">${esc(h)}</div><div class="from">${esc(L(l.it, 'title'))}</div></div>${ic('ext', 'sm')}</a>`; }).join('')}</div>` : `<div class="card">${emptyBox('Chưa có website', 'globe')}</div>`;
-  if (tab === 'file') body = c.files.length ? `<div class="sites">${c.files.map((l, i) => { const k = fileKind(l.url, l.label); return `<div class="card site" data-act="viewfile" data-i="${i}" style="cursor:pointer">
-      <div class="ftype" style="background:${k.c}">${k.t}</div><div style="min-width:0;flex:1"><div class="t">${esc(l.label || tr('Tài liệu '))}</div><div class="from">${esc(L(l.it, 'title'))} · ${dmy(l.it.date)}</div></div>${ic('eye', 'sm')}</div>`; }).join('')}</div>` : `<div class="card">${emptyBox('Chưa có file báo cáo', 'file')}</div>`;
-  if (tab === 'proj') body = c.proj.length ? `<div class="sites">${c.proj.map(l => { const h = hostOf(l.url), k = projKind(l.url); return `<a class="card site" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">
-      <div class="ftype" style="background:${k.c}">${k.t}</div>
-      <div style="min-width:0;flex:1"><div class="t">${esc(l.label || h)}</div><div class="u">${esc(h)}</div><div class="from">${esc(L(l.it, 'title'))}</div></div>${ic('ext', 'sm')}</a>`; }).join('')}</div>` : `<div class="card">${emptyBox('Chưa có link dự án', 'folder')}</div>`;
-  if (tab === 'img') body = c.imgs.length ? `<div class="gal">${c.imgs.map((l, i) => `<div class="ph" data-act="lb" data-src="all" data-i="${i}" style="background-image:url('${esc(imgThumb(l.url))}')"><span>${esc(L(l.it, 'title'))}</span></div>`).join('')}</div>` : `<div class="card">${emptyBox('Chưa có hình ảnh', 'image')}</div>`;
+  const siteCard = l => { const h = hostOf(l.url); return `<a class="card site" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener"><div class="fav">${ic('globe', 'lg')}</div><div style="min-width:0;flex:1"><div class="t">${esc(l.label || h)}</div><div class="u">${esc(h)}</div></div>${ic('ext', 'sm')}</a>`; };
+  const projCard = l => { const h = hostOf(l.url), k = projKind(l.url); return `<a class="card site" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener"><div class="ftype" style="background:${k.c}">${k.t}</div><div style="min-width:0;flex:1"><div class="t">${esc(l.label || h)}</div><div class="u">${esc(h)}</div></div>${ic('ext', 'sm')}</a>`; };
+  const fileCard = l => { const k = fileKind(l.url, l.label); return `<div class="card site" data-act="viewfile" data-i="${l.i}" style="cursor:pointer"><div class="ftype" style="background:${k.c}">${k.t}</div><div style="min-width:0;flex:1"><div class="t">${esc(l.label || tr('Tài liệu '))}</div><div class="u">${esc(hostOf(l.url) || 'file')}</div></div>${ic('eye', 'sm')}</div>`; };
+  const imgCard = l => `<div class="ph" data-act="lb" data-src="all" data-i="${l.i}" style="background-image:url('${esc(imgThumb(l.url))}')"></div>`;
+  const conf = {
+    web: [c.web, siteCard, 'sites', 'Chưa có website', 'globe'], proj: [c.proj, projCard, 'sites', 'Chưa có link dự án', 'folder'],
+    file: [c.files, fileCard, 'sites', 'Chưa có file báo cáo', 'file'], img: [c.imgs, imgCard, 'gal', 'Chưa có hình ảnh', 'image']
+  }[tab] || [c.web, siteCard, 'sites', 'Chưa có website', 'globe'];
+  const [arr, card, cls, emp, icn] = conf;
+  const body = arr.length ? byItem(arr).map(g => docGroup(g.it, g.list.length, `<div class="${cls}">${g.list.map(card).join('')}</div>`)).join('') : `<div class="card">${emptyBox(emp, icn)}</div>`;
   return `<div class="head"><h1 class="h1">${esc(tr('Sản phẩm & Tài liệu'))}</h1></div>
-    <div class="seg" style="margin-bottom:16px">${seg.map(([k, i, l, n]) => `<button class="${tab === k ? 'on' : ''}" data-act="doctab" data-v="${k}">${ic(i, 'sm')}${esc(tr(l))} <span class="muted">${n}</span></button>`).join('')}</div>${body}`;
+    <div class="seg" style="margin-bottom:18px;flex-wrap:wrap">${seg.map(([k, i, l, n]) => `<button class="${tab === k ? 'on' : ''}" data-act="doctab" data-v="${k}">${ic(i, 'sm')}${esc(tr(l))} <span class="muted">${n}</span></button>`).join('')}</div>${body}`;
 }
 
 /* ================== 15. MODAL ================== */
@@ -1340,7 +1492,7 @@ function openDetail(id) {
   const a = area(it.area), imgs = parseLines(it.images), links = parseLines(it.links), files = parseLines(it.files), projs = parseLines(it.projects);
   const k = kids(it.id), par = it.parent ? byId(it.parent) : null, det = L(it, 'detail');
   const detail = det ? `<ul class="d-list">${det.split(/\r?\n/).filter(Boolean).map(l => `<li>${esc(l.replace(/^[-•]\s*/, ''))}</li>`).join('')}</ul>` : '';
-  const meta = [[rangeTxt(it) ? 'Thời gian' : 'Ngày', rangeTxt(it) ? `${dmy(it.date)} → ${dmy(endOf(it))}` : `${wd(it.date)}, ${dmy(it.date)}`], ['Deadline', it.deadline ? dmy(it.deadline) : ''], ['Chỉ đạo / Hỗ trợ', it.support], ['Phối hợp', (it.partner || '').replace(/;\s*/g, '\n')]].filter(x => x[1]);
+  const meta = [[rangeTxt(it) ? 'Thời gian' : 'Ngày', rangeTxt(it) ? `${dmy(it.date)} → ${dmy(endOf(it))}` : `${wd(it.date)}, ${dmy(it.date)}`], ['Deadline', it.deadline ? dmy(it.deadline) : ''], ].filter(x => x[1]);
   const pb = progBar(it);
   const html = mh(`<span class="tag" style="color:${a.c}">${ic(a.ic, 'sm')}</span><span style="font-size:13px;color:var(--ink3);font-weight:500">${esc(it.id)}</span>`,
     `${S.admin ? `<button class="btn sm" data-act="edit" data-id="${esc(it.id)}">${ic('edit', 'sm')}Sửa</button>` : ''}<button class="btn ghost icon" data-act="copylink" data-id="${esc(it.id)}" title="${esc(tr('Sao chép link'))}">${ic('link')}</button>`) +
@@ -1350,6 +1502,7 @@ function openDetail(id) {
       <div class="d-title">${esc(L(it, 'title'))}</div>
       ${pb ? `<div style="max-width:360px;margin-bottom:4px">${pb}</div>` : ''}
       ${meta.length ? `<div class="d-meta">${meta.map(([l, v]) => `<div><small>${esc(tr(l))}</small><span>${esc(v)}</span></div>`).join('')}</div>` : ''}
+      ${roleBlock(it)}
       ${detail ? `<div class="d-sec"><h4>${ic('list', 'sm')}${esc(tr('Nội dung'))}</h4>${detail}</div>` : ''}
       ${it.approval ? `<div class="d-sec box ${it.approval === 'Đã duyệt' ? 'ok' : 'res'}"><b>${ic('award', 'sm')}${esc(tr(it.approval))}${it.approvedBy ? ' · ' + esc(it.approvedBy) : ''}${it.approvedDate ? ' · ' + dmy(it.approvedDate) : ''}</b>${esc(L(it, 'approvalNote'))}</div>` : ''}
       ${L(it, 'result') ? `<div class="d-sec box res"><b>${ic('check', 'sm')}${esc(tr('Kết quả'))}</b>${esc(L(it, 'result'))}</div>` : ''}
@@ -1400,8 +1553,9 @@ function openForm(id, preset = {}) {
     <div class="fld"><label>Mảng</label><select name="area">${opt(AREAS.map(a => a.k), it.area)}</select></div>
     <div class="fld"><label>Trạng thái</label><select name="status">${opt(STATUS.map(s => s.k), it.status)}</select></div>
     <div class="fld full"><label>Chi tiết</label><textarea name="detail" rows="4" placeholder="Mỗi ý 1 dòng">${esc(it.detail)}</textarea></div>
-    <div class="fld"><label>Chỉ đạo / Hỗ trợ</label><input name="support" value="${esc(it.support)}" placeholder="VD: Mr Tấn (BODs)"></div>
-    <div class="fld"><label>Phối hợp</label><input name="partner" value="${esc(it.partner)}" placeholder="VD: EMA Hà Nội; DST Hà Nội"></div>
+    <div class="fset">${ic('users', 'sm')}Phân công <span class="muted" style="text-transform:none;font-weight:500;letter-spacing:0">· nhiều tên cách nhau bằng dấu ; hoặc ,</span></div>
+    ${ROLES.map(r => `<div class="fld ${r.k === 'helper' ? 'full' : ''} role-fld" style="--rc:${r.c};--rb:${r.bg}"><label>${ic(r.ic, 'sm')}${r.l}</label><input name="${r.k}" value="${esc(it[r.k])}" placeholder="${esc(r.ph)}"></div>`).join('')}
+    <div class="fset" style="padding-top:4px;border:0"></div>
     <div class="fld"><label>% Hoàn thành</label><input type="number" min="0" max="100" name="progress" value="${esc(it.progress)}" placeholder="Để trống = theo trạng thái"></div>
     <div class="fld"><label>Deadline</label><input type="date" name="deadline" value="${esc(it.deadline)}"></div>
     <div class="fld"><label>Nhắc việc vào ngày</label><input type="date" name="remind" value="${esc(it.remind)}"></div>
@@ -1464,7 +1618,7 @@ function openForm(id, preset = {}) {
     }
     if (x === 'save') {
       const fd = new FormData($('#itf', ov));
-      const row = { ...it }; ['title', 'date', 'type', 'area', 'status', 'detail', 'support', 'partner', 'progress', 'deadline', 'remind', 'parent', 'result', 'approval', 'approvedDate', 'approvedBy', 'approvalNote', 'titleKo', 'detailKo', 'resultKo', 'approvalNoteKo', 'endDate'].forEach(k => row[k] = (fd.get(k) || '').toString().trim());
+      const row = { ...it, support: '' }; ['title', 'date', 'type', 'area', 'status', 'detail', 'assigner', 'helper', 'partner', 'progress', 'deadline', 'remind', 'parent', 'result', 'approval', 'approvedDate', 'approvedBy', 'approvalNote', 'titleKo', 'detailKo', 'resultKo', 'approvalNoteKo', 'endDate'].forEach(k => row[k] = (fd.get(k) || '').toString().trim());
       if (!row.title) { toast('Nhập tiêu đề'); return; }
       row.star = !!fd.get('star'); row.images = joinLines(st.imgs); row.links = joinLines(st.links); row.files = joinLines(st.files); row.projects = joinLines(st.projects);
       if (!row.date) row.date = today();
@@ -1481,18 +1635,19 @@ function busy(b, on) { b.disabled = on; if (on) { b.dataset.t = b.innerHTML; b.i
 /* ---------- Ngày công ---------- */
 function openDay(s) {
   const rec = S.data.days.find(d => d.date === s), info = dayInfo(s), its = items().filter(x => covers(x, s)), pls = S.data.plans.filter(x => covers(x, s));
-  const list = `${its.map(it => `<div class="relrow" data-act="open" data-id="${esc(it.id)}"><i class="dot" style="background:${area(it.area).c}"></i><span class="t">${esc(L(it, 'title'))}</span>${statusPill(it.status)}</div>`).join('')}
+  const list = `${its.map(it => `<div class="relrow" data-act="open" data-id="${esc(it.id)}" style="border-left:4px solid ${typ(it.type).c}">${typeTag(it.type, typ(it.type).c)}<span class="t">${esc(L(it, 'title'))}</span>${statusPill(it.status)}</div>`).join('')}
     ${pls.map(p => `<div class="relrow" ${S.admin ? `data-act="editplan" data-id="${esc(p.id)}"` : ''}>${ic('cal', 'sm')}<span class="t">${esc(L(p, 'title'))}</span>${timeTxt(p) ? `<span class="sub">${esc(timeTxt(p))}</span>` : ''}</div>`).join('')}`;
   if (!S.admin) {
     const c = info ? kind(info.kind) : null;
-    modal(mh(`${wd(s)}, ${dmy(s)}`) + `<div class="m-b">${info ? `<span class="pill" style="background:${c.bg};color:${c.fg}">${esc(tr(info.kind))}${info.auto ? ' (' + esc(tr('tự tính')) + ')' : ''}</span>` : `<span class="sub">${esc(tr('Không có ghi nhận'))}</span>`}
+    modal(mh(`${wd(s)}, ${dmy(s)}`) + `<div class="m-b">${info && info.kind !== 'Đi làm' ? `<span class="pill" style="background:${c.bg};color:${c.fg}">${esc(tr(info.kind))}</span>` : ''}
       ${rec ? `<div class="d-meta">${[['Giờ', rec.start || rec.end ? `${rec.start}–${rec.end}` : ''], ['OT', rec.ot ? rec.ot + 'h' : ''], ['Địa điểm', rec.place], ['Ghi chú', LANG === 'ko' ? '' : rec.note]].filter(x => x[1]).map(([l, v]) => `<div><small>${esc(tr(l))}</small><span>${esc(v)}</span></div>`).join('')}</div>` : ''}
       ${its.length || pls.length ? `<div class="d-sec"><h4>${esc(tr('Trong ngày'))}</h4>${list}</div>` : ''}</div>`, 'sm');
     return;
   }
-  const r = rec || { date: s, kind: info ? info.kind : 'Đi làm', start: '', end: '', ot: '', place: '', note: '' };
+  const r = rec || { date: s, kind: '', start: '', end: '', ot: '', place: '', note: '' };
+  let curKind = r.kind === 'Đi làm' ? '' : (r.kind || '');
   const ov = modal(mh(`${wd(s)}, ${dmy(s)}`) + `<div class="m-b"><form class="form" id="dyf">
-    <div class="fld full"><label>Loại ngày</label><div class="chips" style="flex-wrap:wrap">${DAYKIND.map(k => `<label class="chip ${r.kind === k.k ? 'on' : ''}" style="${r.kind === k.k ? `background:${k.fg};border-color:${k.fg}` : ''}"><input type="radio" name="kind" value="${k.k}" ${r.kind === k.k ? 'checked' : ''} hidden>${k.k}</label>`).join('')}</div></div>
+    <div class="fld full"><label>Đánh dấu ngày <span class="muted" style="font-weight:400">· không chọn = đi làm bình thường; bấm lại để bỏ chọn</span></label><div class="chips" id="kindChips" style="flex-wrap:wrap"></div></div>
     <div class="fld"><label>Từ ngày</label><input type="date" value="${s}" disabled></div>
     <div class="fld"><label>Đến ngày</label><input type="date" name="to" value="${s}" min="${s}"><div class="hint">Chọn để ghi nhiều ngày (nghỉ phép, công tác…)</div></div>
     <div class="fld"><label>Giờ vào</label><input type="time" name="start" value="${esc(r.start)}"></div>
@@ -1502,16 +1657,24 @@ function openDay(s) {
     <div class="fld full"><label>Ghi chú</label><input name="note" value="${esc(r.note)}" placeholder="VD: MC chương trình COM"></div>
     ${its.length || pls.length ? `<div class="fld full"><label>Trong ngày</label>${list}</div>` : ''}
   </form></div><div class="m-f">${rec ? `<button class="btn danger" data-x="del">${ic('trash', 'sm')}Xóa ghi nhận</button>` : ''}<span class="sp"></span><button class="btn" data-act="close">Hủy</button><button class="btn pri" data-x="save">${ic('check', 'sm')}Lưu</button></div>`, 'sm');
-  ov.addEventListener('change', e => { if (e.target.name === 'kind') $$('#dyf .chip', ov).forEach(c => { const on = c.querySelector('input').checked; const k = kind(c.querySelector('input').value); c.classList.toggle('on', on); c.style.background = on ? k.fg : ''; c.style.borderColor = on ? k.fg : ''; }); });
+  const drawKinds = () => { $('#kindChips', ov).innerHTML = DAYKIND.filter(k => k.k !== 'Đi làm').map(k => `<button type="button" class="chip ${curKind === k.k ? 'on' : ''}" data-x="kind" data-k="${k.k}" style="${curKind === k.k ? `background:${k.fg};border-color:${k.fg}` : `color:${k.fg};border-color:${k.fg}55;background:${k.bg}`}">${curKind === k.k ? ic('check', 'sm') : ''}${k.k}</button>`).join(''); };
+  drawKinds();
   ov.addEventListener('click', async e => {
     const b = e.target.closest('[data-x]'); if (!b) return;
+    if (b.dataset.x === 'kind') { curKind = curKind === b.dataset.k ? '' : b.dataset.k; drawKinds(); return; }
     if (b.dataset.x === 'del') { try { busy(b, true); await API.remove('days', s); closeModal(ov); render(); } catch (er) { toast(er.message); busy(b, false); } }
     if (b.dataset.x === 'save') {
-      const fd = new FormData($('#dyf', ov)); const row = { date: s };
-      ['kind', 'start', 'end', 'ot', 'place', 'note'].forEach(k => row[k] = (fd.get(k) || '').toString().trim());
+      const fd = new FormData($('#dyf', ov)); const row = { date: s, kind: curKind || 'Đi làm' };
+      ['start', 'end', 'ot', 'place', 'note'].forEach(k => row[k] = (fd.get(k) || '').toString().trim());
       const to = (fd.get('to') || s).toString(), rows = [];
       if (to < s) { toast('Ngày kết thúc phải sau ngày bắt đầu'); return; }
       if (diffDays(to, s) > 62) { toast('Tối đa 2 tháng mỗi lần'); return; }
+      const blank = !curKind && !row.start && !row.end && !row.ot && !row.place && !row.note;
+      if (blank) {   // không đánh dấu gì = ngày đi làm bình thường → xóa ghi nhận cũ (nếu có)
+        const dels = S.data.days.filter(d => d.date >= s && d.date <= to).map(d => d.date);
+        try { busy(b, true); for (const d of dels) await API.remove('days', d); closeModal(ov); toast(dels.length ? 'Đã bỏ đánh dấu' : 'Ngày đi làm bình thường'); render(); } catch (er) { toast(er.message); busy(b, false); }
+        return;
+      }
       for (let d = s; d <= to; d = addDays(d, 1)) rows.push({ ...row, date: d });
       try { busy(b, true); if (rows.length > 1) await API.saveMany('days', rows); else await API.save('days', row); closeModal(ov); toast(rows.length > 1 ? `Đã lưu ${rows.length} ngày` : 'Đã lưu'); render(); } catch (er) { toast(er.message); busy(b, false); }
     }
@@ -1627,7 +1790,7 @@ function download(blob, name) { const a = document.createElement('a'); a.href = 
 
 /* ================== 17. EXCEL (SheetJS) ================== */
 const COLMAP = {
-  items: [['Mã', 'id'], ['Ngày', 'date'], ['Loại', 'type'], ['Mảng', 'area'], ['Tiêu đề', 'title'], ['Chi tiết', 'detail'], ['Chỉ đạo / Hỗ trợ', 'support'], ['Phối hợp', 'partner'], ['Trạng thái', 'status'], ['% Hoàn thành', 'progress'], ['Deadline', 'deadline'], ['Phê duyệt', 'approval'], ['Người duyệt', 'approvedBy'], ['Ngày duyệt', 'approvedDate'], ['Kết luận duyệt', 'approvalNote'], ['Kết quả', 'result'], ['Quan trọng ★', 'star'], ['Thuộc mục', 'parent'], ['Hình ảnh', 'images'], ['Link', 'links'], ['File báo cáo', 'files'], ['Nhắc việc', 'remind'], ['Tiêu đề (KO)', 'titleKo'], ['Chi tiết (KO)', 'detailKo'], ['Kết quả (KO)', 'resultKo'], ['Kết luận duyệt (KO)', 'approvalNoteKo'], ['Ngày kết thúc', 'endDate'], ['Link dự án', 'projects']],
+  items: [['Mã', 'id'], ['Ngày', 'date'], ['Loại', 'type'], ['Mảng', 'area'], ['Tiêu đề', 'title'], ['Chi tiết', 'detail'], ['Chỉ đạo / Giao việc', 'assigner'], ['Bộ phận', 'partner'], ['Trạng thái', 'status'], ['% Hoàn thành', 'progress'], ['Deadline', 'deadline'], ['Phê duyệt', 'approval'], ['Người duyệt', 'approvedBy'], ['Ngày duyệt', 'approvedDate'], ['Kết luận duyệt', 'approvalNote'], ['Kết quả', 'result'], ['Quan trọng ★', 'star'], ['Thuộc mục', 'parent'], ['Hình ảnh', 'images'], ['Link', 'links'], ['File báo cáo', 'files'], ['Nhắc việc', 'remind'], ['Tiêu đề (KO)', 'titleKo'], ['Chi tiết (KO)', 'detailKo'], ['Kết quả (KO)', 'resultKo'], ['Kết luận duyệt (KO)', 'approvalNoteKo'], ['Ngày kết thúc', 'endDate'], ['Link dự án', 'projects'], ['Hỗ trợ', 'helper']],
   days: [['Ngày', 'date'], ['Loại ngày', 'kind'], ['Giờ vào', 'start'], ['Giờ ra', 'end'], ['Giờ OT', 'ot'], ['Địa điểm', 'place'], ['Ghi chú', 'note']],
   plans: [['Mã', 'id'], ['Ngày', 'date'], ['Giờ', 'time'], ['Nội dung', 'title'], ['Địa điểm', 'place'], ['Ghi chú', 'note'], ['Xong', 'done'], ['Nội dung (KO)', 'titleKo'], ['Đến ngày', 'endDate'], ['Giờ kết thúc', 'endTime']],
   profile: [['Họ tên', 'name'], ['Vị trí', 'role'], ['Team', 'team'], ['Văn phòng', 'office'], ['Ngày onboarding', 'onboard'], ['Kết thúc thử việc', 'probationEnd'], ['Quản lý trực tiếp', 'manager'], ['Email', 'email'], ['Khẩu hiệu', 'tagline'], ['Ảnh đại diện', 'avatar'], ['Ngày làm việc', 'workdays'], ['Tự tính ngày đi làm', 'autoWork'], ['Vị trí (KO)', 'roleKo'], ['Khẩu hiệu (KO)', 'taglineKo']]
@@ -1652,7 +1815,8 @@ async function importExcel(file) {
   ['items', 'days', 'plans'].forEach(key => {
     const sn = find(SHEETNAME[key]); if (!sn) return;
     const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: '' });
-    const hdr = (rows[0] || []).map(h => { const m = COLMAP[key].find(c => normKey(c[0]) === normKey(h)); return m ? m[1] : null; });
+    const ALIAS = { phoihop: 'partner', chidaohotro: 'support', nguoihotro: 'support' };
+    const hdr = (rows[0] || []).map(h => { const m = COLMAP[key].find(c => normKey(c[0]) === normKey(h)); return m ? m[1] : (key === 'items' && ALIAS[normKey(h)]) || null; });
     rows.slice(1).forEach(r => {
       const o = {}; hdr.forEach((k, i) => { if (!k) return; let v = r[i]; o[k] = DATEKEYS.includes(k) ? cellDate(v) : TIMEKEYS.includes(k) ? cellTime(v) : String(v == null ? '' : v).trim(); });
       if (key === 'days' ? o.date : (o.id || o.title)) out[key].push(o);

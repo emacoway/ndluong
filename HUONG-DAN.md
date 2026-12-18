@@ -1,5 +1,10 @@
 # Website theo dõi tiến độ công việc — Hướng dẫn
 
+## Nâng cấp lên v4 (từ v3)
+1. Apps Script: dán `Code.gs` mới → Lưu → chạy **setup** (tự thêm cột *Chỉ đạo / Giao việc* và *Hỗ trợ*, đổi *Phối hợp* → *Bộ phận*, chuyển dữ liệu cột cũ *Chỉ đạo / Hỗ trợ* sang 2 cột mới — tên có “BOD” vào Chỉ đạo, còn lại vào Hỗ trợ. Cột cũ đổi tên thành “(cũ)”, có thể xóa sau khi kiểm tra).
+2. **Triển khai → Quản lý các bản triển khai → ✏️ → Phiên bản mới**.
+3. GitHub: thay `index.html`.
+
 ## Nâng cấp lên v3 (đã có website đang chạy)
 1. Apps Script: xóa code cũ → dán `Code.gs` mới → Lưu → chọn hàm **setup** → **Chạy** → cấp quyền (lần này Google hỏi thêm quyền *kết nối dịch vụ bên ngoài* để gọi Gemini — bấm Cho phép).
    `setup` tự thêm các cột mới vào Google Sheet: *Tiêu đề (KO)… Ngày kết thúc, Link dự án* (Công việc), *Nội dung (KO), Đến ngày, Giờ kết thúc* (Kế hoạch). Không cần sửa Sheet bằng tay.
@@ -73,7 +78,7 @@ Sếp chỉ cần mở link website, **không cần tài khoản**. Chỉ bạn 
 
 **Tiếng Hàn cho sếp:** nút **VI | 한국어** ở góc trên (menu trái trên máy tính, thanh trên cùng trên điện thoại). Gửi sếp link có đuôi `?lang=ko` (ví dụ `https://<tên>.github.io/tien-do/?lang=ko`) để mở thẳng bằng tiếng Hàn. Menu, biểu đồ, trạng thái tự dịch; nội dung từng việc lấy từ các cột **(KO)** trong Google Sheet hoặc mục *“한국어 · Bản tiếng Hàn”* khi thêm/sửa việc — để trống thì hiện tiếng Việt.
 
-**Ngày công:** ngày thường (T2–T6) từ ngày onboarding tự tính là *Đi làm*. Chỉ cần ghi các ngày khác thường. Đổi thành T2–T7 hoặc tắt trong **Cài đặt → Hồ sơ**.
+**Ngày công:** ngày thường (T2–T6) từ ngày onboarding tự tính là đi làm — lịch không hiện chữ “Đi làm” nữa. Chỉ đánh dấu ngày khác thường (OT, công tác, sự kiện, đào tạo, nghỉ); bấm lại vào nút đang chọn để bỏ chọn. Ô lịch ghi đủ tên công việc, màu theo **Mảng**. Đổi thành T2–T7 hoặc tắt trong **Cài đặt → Hồ sơ**.
 
 ## Chế độ demo
 Khi `API_URL` để trống, website chạy demo: dữ liệu lưu trên trình duyệt đang dùng, mật khẩu `admin123`. Chỉ để xem thử — sếp mở máy khác sẽ không thấy thay đổi của bạn.
